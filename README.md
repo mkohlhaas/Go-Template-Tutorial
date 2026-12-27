@@ -42,6 +42,10 @@ Every step's stdout is recorded in `<step>/output.txt`, so `make verify` (part o
 | 13 | [`13-testing`](13-testing/README.md) | Table-driven tests, golden files, parse-tree inspection |
 | 14 | [`14-capstone`](14-capstone/README.md) | A small multi-file generator bringing it all together |
 
+## Reference
+
+[`API-REFERENCE.md`](API-REFERENCE.md) lists every `text/template` package function, method, built-in template function, custom function, and action used in the tutorial, with links to the step where each appears.
+
 ## Conventions
 
 - Each step is a package with `main.go` (and `.tmpl` / test files where relevant), `README.md`, and `output.txt`.
