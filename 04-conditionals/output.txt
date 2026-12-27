@@ -1,0 +1,8 @@
+Enabled
+No note
+No tags (empty slice is false)
+Great
+Active and passing
+Non-empty and non-zero
+Tags slice is empty
+eq works on strings too

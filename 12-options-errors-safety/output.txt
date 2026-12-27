@@ -1,0 +1,10 @@
+missingkey=default out="<no value>" err=<nil>
+missingkey=invalid out="<no value>" err=<nil>
+missingkey=zero    out="0"          err=<nil>
+missingkey=error   out=""           err=template: m:1:2: executing "m" at <.b>: map has no entry for key "b"
+parse error: template: bad:1: unexpected EOF
+execute error: template: strict:1:2: executing "strict" at <.b>: map has no entry for key "b"
+buffer: 1
+<b>A & B</b>
+concurrent: item=0 item=1 item=2 item=3 item=4
+custom delimiters: Hello Ada

@@ -1,0 +1,4 @@
+Report for Ada
+- [x] write templates
+- [ ] ship docs
+Total: 2

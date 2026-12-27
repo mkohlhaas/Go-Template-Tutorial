@@ -1,0 +1,5 @@
+TLS enabled: cert=api.crt, key=api.key
+Root host is still api.example.com
+TLS disabled for localhost on port 8080
+inside: inner
+outside: inner

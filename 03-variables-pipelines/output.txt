@@ -1,0 +1,5 @@
+Hi, Ada
+Hello, Ada
+Quote the name: "Ada"
+Quote then measure: 5
+Call directly: Ada: 36

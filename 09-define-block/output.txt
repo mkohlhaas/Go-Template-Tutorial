@@ -1,0 +1,11 @@
+=== Report for Ada ===
+- alpha
+- beta
+
+Header
+default body for Ada
+Footer
+Header
+custom body for Ada
+Footer
+3 2 1 done

@@ -1,0 +1,5 @@
+Upper:    GO TEXT TEMPLATE
+Repeated: hahaha
+Math:     50 and 7
+Tagged:   >> go, text, template
+execute error: template: bad:1:2: executing "bad" at <safeDiv 10 0>: error calling safeDiv: division by zero

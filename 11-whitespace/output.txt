@@ -1,0 +1,20 @@
+--- messy ---
+Colors:
+
+red
+
+green
+
+blue
+
+Done
+--- clean ---
+Colors:
+- red
+- green
+- blue
+Done
+--- csv ---
+CSV: red, green, blue
+--- trimmed comment ---
+AB

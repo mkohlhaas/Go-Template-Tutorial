@@ -1,0 +1,10 @@
+service: "billing_service"
+port: 8443
+tls: true
+# Internal only
+env:
+  db_host: "db.internal"
+  log_level: "info"
+routes:
+  - GET /invoices -> ListInvoices
+  - POST /invoices -> CreateInvoice

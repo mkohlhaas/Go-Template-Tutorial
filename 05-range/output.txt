@@ -1,0 +1,21 @@
+Plain range (dot becomes the element):
+- pen
+- book
+- laptop
+
+Indexed range:
+0: pen
+1: book
+2: laptop
+
+Map range (keys are visited in sorted order):
+book = 15
+laptop = 900
+pen = 2
+
+continue skips "book", break stops at "laptop":
+0: pen
+
+Empty range with else:
+nothing to show
+Root data from inside a range: [pen book laptop]

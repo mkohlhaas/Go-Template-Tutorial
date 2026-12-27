@@ -1,0 +1,7 @@
+{{define "config"}}service: {{.Name | snake | quote}}
+port: {{.Port}}
+tls: {{.TLS}}
+{{with .Notice}}# {{.}}
+{{end}}env:
+{{range .Env}}{{template "env" .}}{{end}}routes:
+{{range .Routes}}{{template "route" .}}{{end}}{{end}}

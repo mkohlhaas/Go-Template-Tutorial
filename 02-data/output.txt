@@ -1,0 +1,11 @@
+Name: Ada (36)
+City: London SW1A
+First tag: math
+Tag count: 2
+Role via dot: engineer
+Role via index: engineer
+Missing key (default behavior): <no value>
+Whole struct: {Ada 36 {London SW1A} [math code] map[role:engineer] hidden}
+Pointer data: Ada, city London
+Root via $: Ada
+secret in struct: hidden

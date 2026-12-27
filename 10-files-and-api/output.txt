@@ -1,0 +1,25 @@
+glob templates: [content content.tmpl feature feature.tmpl layout layout.tmpl]
+# billing
+
+Port: 8080
+- metrics: true
+- debug: false
+files templates: [content content.tmpl feature feature.tmpl layout layout.tmpl]
+# billing
+
+Port: 8080
+- metrics: true
+- debug: false
+lookup feature exists: true
+lookup missing exists: false
+# billing
+
+Port: 8080
+* metrics (overridden)
+* debug (overridden)
+original still intact:
+# billing
+
+Port: 8080
+- metrics: true
+- debug: false
