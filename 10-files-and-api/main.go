@@ -62,7 +62,7 @@ func main() {
 
 	// ParseGlob loads every matching file into one associated template set.
 	pattern := filepath.Join(dir, "*.tmpl")
-	globbed := template.Must(template.New("").ParseGlob(pattern))
+	globbed := template.Must(template.New("layout.tmpl").ParseGlob(pattern))
 	fmt.Println("glob templates:", names(globbed))
 	render("layout", globbed, data)
 
