@@ -49,12 +49,6 @@ func names(t *template.Template) []string {
 
 func main() {
 	dir := templateDir()
-	pattern := filepath.Join(dir, "*.tmpl")
-	files := []string{
-		filepath.Join(dir, "layout.tmpl"),
-		filepath.Join(dir, "content.tmpl"),
-		filepath.Join(dir, "feature.tmpl"),
-	}
 	data := App{
 		Name: "billing",
 		Port: 8080,
@@ -64,19 +58,36 @@ func main() {
 		},
 	}
 
+	fmt.Println("------------------------------------------------------------------------------")
+
 	// ParseGlob loads every matching file into one associated template set.
+	pattern := filepath.Join(dir, "*.tmpl")
 	globbed := template.Must(template.New("").ParseGlob(pattern))
 	fmt.Println("glob templates:", names(globbed))
 	render("layout", globbed, data)
 
+	fmt.Println("------------------------------------------------------------------------------")
+
 	// ParseFiles does the same with an explicit file list.
-	parsed := template.Must(template.New("feature.tmpl").ParseFiles(files...))
+	files := []string{
+		filepath.Join(dir, "layout.tmpl"),
+		filepath.Join(dir, "content.tmpl"),
+		filepath.Join(dir, "feature.tmpl"),
+	}
+	parsed := template.Must(template.New("").ParseFiles(files...))
 	fmt.Println("files templates:", names(parsed))
 	render("layout", parsed, data)
 
+	fmt.Println("------------------------------------------------------------------------------")
+
 	// Lookup finds a named template (or returns nil).
-	fmt.Println("lookup feature exists:", parsed.Lookup("feature") != nil)
-	fmt.Println("lookup missing exists:", parsed.Lookup("missing") != nil)
+	fmt.Println("'feature' exists:", parsed.Lookup("feature") != nil)
+	fmt.Println("'missing' exists:", parsed.Lookup("missing") != nil)
+	fmt.Println("------------------------------------------------------------------------------")
+	fmt.Println("'feature' exists:", globbed.Lookup("feature") != nil)
+	fmt.Println("'missing' exists:", globbed.Lookup("missing") != nil)
+
+	fmt.Println("------------------------------------------------------------------------------")
 
 	// Clone copies a parsed set so you can customize it without touching the original.
 	clone, err := parsed.Clone()
@@ -88,6 +99,9 @@ func main() {
 		panic(err)
 	}
 	render("layout", clone, data)
+
+	fmt.Println("------------------------------------------------------------------------------")
+
 	fmt.Println("original still intact:")
 	render("layout", parsed, data)
 }
