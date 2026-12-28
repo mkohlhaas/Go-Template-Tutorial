@@ -1,11 +1,11 @@
 --- messy ---
 Colors:
 
-red
+- red
 
-green
+- green
 
-blue
+- blue
 
 Done
 --- clean ---
