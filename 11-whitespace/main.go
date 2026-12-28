@@ -20,21 +20,22 @@ func main() {
 
 	// Actions on their own lines leave their surrounding newlines in the output.
 	const messy = `Colors:
-{{range $i, $c := .}}
-{{$c}}
+{{range .}}
+- {{.}}
 {{end}}
 Done
 `
 
 	// "{{-" trims whitespace before the action; "-}}" trims whitespace after it.
 	const clean = `Colors:
-{{- range $i, $c := .}}
-- {{$c}}
+{{- range .}}
+- {{.}}
 {{- end}}
 Done
 `
 
 	// Inline formatting often needs no trim markers at all.
+	// In Go templates, 0 evaluates to false, and any non-zero number (1, 2, 3...) evaluates to true.
 	const csv = `CSV: {{range $i, $c := .}}{{if $i}}, {{end}}{{$c}}{{end}}
 `
 
