@@ -18,10 +18,14 @@ Templates can call each other and themselves recursively, as `countdown` demonst
 ## `block`
 
 ```
-{{block "name" pipeline}} default body {{end}}
+{{block "name" pipeline}} ... {{end}}
 ```
 
-Shorthand for `{{template "name" pipeline}}` plus a `{{define "name"}} default body {{end}}`. It lets you provide a default section that another template in the same set can replace by defining `"name"` later (Go 1.6+ allows redefining an existing template). This is the basis of layout/page patterns.
+Go treats a block action as the exact equivalent of writing these two actions back-to-back:
+1. `{{define "name"}} ... {{end}}` (Registers the template with fallback content)
+2. `{{template "name" pipeline}}` (Renders that template using the data passed in pipeline)
+
+It lets you provide a default section that another template in the same set can replace by defining `"name"` later. This is the basis of layout/page patterns.
 
 ## Variables across template calls
 
