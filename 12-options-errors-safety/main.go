@@ -23,7 +23,7 @@ func main() {
 	}
 
 	// Parse errors come from Parse; Execute errors come from Execute.
-	_, parseErr := template.New("bad").Parse("{{if .}}unclosed")
+	_, parseErr := template.New("bad").Parse("{{if .}}unclosed") // template: :1: unexpected EOF [default]
 	fmt.Println("parse error:", parseErr)
 
 	strict := template.Must(template.New("strict").Option("missingkey=error").Parse("{{.b}}"))
@@ -45,13 +45,15 @@ func main() {
 	fmt.Println()
 
 	// A parsed template is safe for concurrent Execute calls with separate writers.
-	conc := template.Must(template.New("conc").Parse("item={{.}}"))
+	conc := template.Must(template.New("conc").Parse("{{.}}"))
 	results := make([]string, 5)
 	var wg sync.WaitGroup
 	for i := range results {
 		wg.Add(1)
 		go func(i int) {
 			defer wg.Done()
+
+			// Each execution uses its own writer and data.
 			var b bytes.Buffer
 			if err := conc.Execute(&b, i); err != nil {
 				panic(err)
@@ -64,7 +66,9 @@ func main() {
 
 	// Custom delimiters are not built in; rewrite source before Parse if needed.
 	src := "Hello [[.Name]]"
+	fmt.Println(src)
 	rewritten := strings.NewReplacer("[[", "{{", "]]", "}}").Replace(src)
+	fmt.Println(rewritten)
 	custom := template.Must(template.New("custom").Parse(rewritten))
 	var out bytes.Buffer
 	if err := custom.Execute(&out, struct{ Name string }{"Ada"}); err != nil {

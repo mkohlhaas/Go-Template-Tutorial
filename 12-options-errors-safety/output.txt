@@ -6,5 +6,7 @@ parse error: template: bad:1: unexpected EOF
 execute error: template: strict:1:2: executing "strict" at <.b>: map has no entry for key "b"
 buffer: 1
 <b>A & B</b>
-concurrent: item=0 item=1 item=2 item=3 item=4
+concurrent: 0 1 2 3 4
+Hello [[.Name]]
+Hello {{.Name}}
 custom delimiters: Hello Ada
