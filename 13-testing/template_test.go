@@ -84,7 +84,7 @@ func TestParseTree(t *testing.T) {
 	if err != nil {
 		t.Fatalf("parse: %v", err)
 	}
-	tree := tmpl.Tree.Root.String()
+	tree := tmpl.Root.String()
 	t.Logf("parse tree:\n%s", tree)
 	if !strings.Contains(tree, "range") || !strings.Contains(tree, "if") {
 		t.Errorf("expected range and if nodes in parse tree, got:\n%s", tree)
